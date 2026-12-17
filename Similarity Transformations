@@ -1,0 +1,216 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Similarity transformation lab</title>
+<meta name="claude:search" content="An interactive geometry activity where a student maps one polygon onto another on a coordinate grid using translations, reflections, rotations and dilations. Six challenges ask the student to build a sequence of transformations that proves two figures similar, or to recognize when they cannot be. It looks like graph paper with a blue moving figure and a dashed orange target, with a step list and an auto-written similarity proof.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f9fc,#0e1420);--card:light-dark(#ffffff,#172033);--ink:light-dark(#152036,#e6ecf7);--mute:light-dark(#5a6680,#9aa7c0);
+--line:light-dark(#dbe3ef,#26324a);--axis:light-dark(#8693ab,#5d6b86);--grid:light-dark(#e8eef7,#1c2740);
+--blue:light-dark(#2459d6,#6d9bff);--blueSoft:light-dark(#2459d633,#6d9bff33);--orange:light-dark(#e2621b,#ff9a5c);--pre:light-dark(#9aa6bd,#56627c);
+--ok:light-dark(#11804f,#4fd39a);--bad:light-dark(#b42318,#ff7b6e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 6px;font-weight:700}
+.lede{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Lexend,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button.done::after{content:" ✓";color:var(--ok)}
+.tabs button[aria-pressed=true].done::after{color:inherit}
+.lab{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:18px;align-items:start}
+@media(max-width:820px){.lab{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:821px){.lab>div:first-child{position:sticky;top:12px}}
+.board{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding:6px 8px 2px}
+.legend i{display:inline-block;width:18px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.task{font-size:17px;margin:0 0 14px}
+.task b{color:var(--orange)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.panel h2{font-size:16px;margin:0 0 10px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row+.row{margin-top:8px}
+label{font-size:14px;color:var(--mute)}
+input{font:16px Lexend,sans-serif;width:72px;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button.t{min-height:44px;padding:0 14px;border-radius:10px;border:0;background:var(--blue);color:#fff;font:500 15px Lexend,sans-serif;cursor:pointer}
+button.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.w{background:transparent;color:var(--orange);border:1.5px solid var(--orange)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.grp{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.grp>div{border-top:1px solid var(--line);padding-top:12px}
+.grp>div:first-child{border:0;padding:0}
+.k{font-size:13px;color:var(--mute);margin:0 0 6px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin:4px 0}
+ol.steps code{font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);display:block}
+.empty{color:var(--mute);margin:0;font-size:15px}
+.msg{border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 14px;background:var(--grid)}
+.msg.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border:1.5px solid var(--ok)}
+.msg.bad{background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1.5px solid var(--bad)}
+.msg h3{margin:0 0 6px;font-size:17px}
+.msg p{margin:6px 0 0}
+.sides{width:100%;border-collapse:collapse;font-size:14px}
+.sides td,.sides th{padding:4px 6px;text-align:left;border-bottom:1px solid var(--line)}
+.sides th{color:var(--mute);font-weight:500}
+details summary{cursor:pointer;min-height:32px;color:var(--mute);font-size:15px}
+.foot{color:var(--mute);font-size:14px}
+</style>
+
+<div class="band"><div class="wrap">
+  <h1>Similarity transformation lab</h1>
+  <p class="lede">Two figures are similar when a sequence of rigid motions (translations, reflections, rotations) and dilations maps one exactly onto the other. Build that sequence: move the blue figure until it lands on the dashed orange target.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Challenges"></div>
+
+  <div class="lab">
+    <div>
+      <div class="board">
+        <svg id="sv" viewBox="-10.8 -10.8 21.6 21.6" role="img" aria-label="Coordinate grid showing the figures"></svg>
+        <div class="legend"><span><i style="background:var(--pre)"></i>Pre-image</span><span><i style="background:var(--blue)"></i>Your image</span><span><i style="border:2px dashed var(--orange)"></i>Target</span></div>
+      </div>
+    </div>
+
+    <div>
+      <p class="task" id="task"></p>
+      <div id="msg" class="msg" aria-live="polite"></div>
+
+      <div class="panel">
+        <h2>Apply a transformation</h2>
+        <div class="grp">
+          <div>
+            <p class="k">Translate by ⟨a, b⟩</p>
+            <div class="row"><label for="ta">a</label><input id="ta" type="text" inputmode="decimal" value="0"><label for="tb">b</label><input id="tb" type="text" inputmode="decimal" value="0"><button class="t" id="bT">Translate</button></div>
+          </div>
+          <div>
+            <p class="k">Reflect across a line</p>
+            <div class="row"><button class="t" data-x="Rx">x-axis</button><button class="t" data-x="Ry">y-axis</button><button class="t" data-x="Ryx">y = x</button></div>
+          </div>
+          <div>
+            <p class="k">Rotate counterclockwise about the origin</p>
+            <div class="row"><button class="t" data-x="R90">90°</button><button class="t" data-x="R180">180°</button><button class="t" data-x="R270">270°</button></div>
+          </div>
+          <div>
+            <p class="k">Dilate from the origin by scale factor k (try 2, 0.5 or 1/2)</p>
+            <div class="row"><label for="dk">k</label><input id="dk" type="text" inputmode="decimal" value="2"><button class="t" id="bD">Dilate</button></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top:14px"><button class="t g" id="bU">Undo</button><button class="t g" id="bR">Start over</button><button class="t w" id="bN">These can't be similar</button></div>
+      </div>
+
+      <div class="panel">
+        <h2>Your sequence</h2>
+        <div id="steps"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Measure the sides</h2>
+        <div style="overflow-x:auto"><table class="sides" id="sides"></table></div>
+        <details style="margin-top:8px"><summary>Need a hint?</summary><p id="hint" style="margin:6px 0 0"></p></details>
+      </div>
+    </div>
+  </div>
+  <p class="foot">Rotations and dilations here use the origin as their center. Any sequence that lands exactly on the target counts, so there is usually more than one right answer.</p>
+</div></div>
+
+<script>
+{
+const CH=[
+ {name:'Grow and slide',pre:[[1,1],[3,1],[1,2]],tgt:[[4,5],[8,5],[4,7]],hint:'Compare the bottom sides: the target\'s is 4 units, yours is 2. Dilate first, then translate the image onto the target.'},
+ {name:'Shrink and turn',pre:[[2,2],[6,2],[6,4],[2,6]],tgt:[[-1,1],[-1,3],[-2,3],[-3,1]],hint:'The target is half the size. Its long side points up instead of right, so a quarter turn is involved.'},
+ {name:'Flip, stretch, move',pre:[[1,1],[2,1],[1,3]],tgt:[[-5,-1],[-2,-1],[-5,-7]],hint:'The tall leg of the target points down, not up. A reflection fixes that. Then the scale factor is 3 ÷ 1.'},
+ {name:'Trick question?',pre:[[1,1],[3,1],[3,2],[1,2]],tgt:[[-6,-2],[-2,-2],[-2,1],[-6,1]],similar:false,hint:'Divide each target side by the matching side of the pre-image. For similar figures, every ratio is the same.'},
+ {name:'Half-turn and scale',pre:[[2,2],[4,2],[2,6]],tgt:[[6,1],[3,1],[6,-5]],hint:'The ratio of sides is 3 to 2, so k = 1.5. The target is upside down and flipped left to right: a 180° turn.'},
+ {name:'Mirror on y = x',pre:[[-8,2],[-4,2],[-4,8]],tgt:[[3,-4],[3,-2],[6,-2]],hint:'The target is half the size. Its legs have swapped directions, horizontal for vertical, which is what reflecting across y = x does.'}
+];
+const N=['A','B','C','D'],M=['P','Q','R','S'];
+const T={
+ Tr:(a,b)=>({f:p=>[p[0]+a,p[1]+b],tw:(p,t)=>[p[0]+a*t,p[1]+b*t],name:`Translate ⟨${f(a)}, ${f(b)}⟩`,rule:`(x, y) → (x ${sg(a)}, y ${sg(b)})`,rigid:1}),
+ Rx:()=>({f:p=>[p[0],-p[1]],name:'Reflect across the x-axis',rule:'(x, y) → (x, −y)',rigid:1}),
+ Ry:()=>({f:p=>[-p[0],p[1]],name:'Reflect across the y-axis',rule:'(x, y) → (−x, y)',rigid:1}),
+ Ryx:()=>({f:p=>[p[1],p[0]],name:'Reflect across y = x',rule:'(x, y) → (y, x)',rigid:1}),
+ R90:()=>rot(90,'(x, y) → (−y, x)'),R180:()=>rot(180,'(x, y) → (−x, −y)'),R270:()=>rot(270,'(x, y) → (y, −x)'),
+ D:k=>({f:p=>[p[0]*k,p[1]*k],tw:(p,t)=>{const s=1+(k-1)*t;return[p[0]*s,p[1]*s]},name:`Dilate by k = ${f(k)} from the origin`,rule:`(x, y) → (${f(k)}x, ${f(k)}y)`,k})
+};
+function rot(d,rule){const r=d*Math.PI/180;return{f:p=>rr(p,r),tw:(p,t)=>rr(p,r*t),name:`Rotate ${d}° counterclockwise about the origin`,rule,rigid:1}}
+function rr(p,r){const c=Math.cos(r),s=Math.sin(r);return[cl(p[0]*c-p[1]*s),cl(p[0]*s+p[1]*c)]}
+function cl(v){return Math.abs(v-Math.round(v*1e6)/1e6)<1e-9?Math.round(v*1e6)/1e6:v}
+function f(v){return Number.isInteger(v)?String(v):(+v.toFixed(3)).toString()}
+function sg(v){return v<0?`− ${f(-v)}`:`+ ${f(v)}`}
+function num(s){s=String(s).trim();const m=s.match(/^(-?\d*\.?\d+)\s*\/\s*(\d*\.?\d+)$/);const v=m?+m[1]/+m[2]:Number(s);return s===''||!isFinite(v)?NaN:v}
+
+let done=new Set();try{done=new Set(JSON.parse(localStorage.getItem('simlab')||'[]'))}catch(e){}
+let ci=0,steps=[],cur=[],anim=null,state='play';
+const $=id=>document.getElementById(id),sv=$('sv');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function tabs(){$('tabs').innerHTML=CH.map((c,i)=>`<button aria-pressed="${i===ci}" class="${done.has(i)?'done':''}" data-i="${i}">${i+1}. ${c.name}</button>`).join('')}
+function poly(c){return c.pre.length===3?'triangle':'quadrilateral'}
+function load(i){ci=i;steps=[];state='play';cur=CH[i].pre.map(p=>p.slice());tabs();
+ const c=CH[i],nm=N.slice(0,c.pre.length).join(''),tn=M.slice(0,c.pre.length).join('');
+ $('task').innerHTML=`Map ${poly(c)} <b style="color:var(--blue)">${nm}</b> onto ${poly(c)} <b>${tn}</b> with a sequence of similarity transformations, or explain why that's impossible.`;
+ $('hint').textContent=c.hint;setMsg('','Pick a transformation. Watch how each one changes the blue figure.');draw();list();sides()}
+
+function setMsg(cls,html){const m=$('msg');m.className='msg '+cls;m.innerHTML=html}
+
+function apply(tr){if(state==='won')return;
+ const from=cur.map(p=>p.slice());steps.push(tr);cur=from.map(tr.f);list();
+ const tw=tr.tw||((p,t)=>{const q=tr.f(p);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]});
+ if(reduce){draw();check();return}
+ cancelAnimationFrame(anim);const t0=performance.now();
+ const go=now=>{let t=Math.min(1,(now-t0)/500);t=t<.5?2*t*t:1-((-2*t+2)**2)/2;draw(from.map(p=>tw(p,t)));if(t<1)anim=requestAnimationFrame(go);else{draw();check()}};
+ anim=requestAnimationFrame(go)}
+
+function match(a,b){if(a.length!==b.length)return null;const m=[],used=new Set();
+ for(const p of a){const j=b.findIndex((q,k)=>!used.has(k)&&Math.abs(p[0]-q[0])<1e-6&&Math.abs(p[1]-q[1])<1e-6);if(j<0)return null;used.add(j);m.push(j)}return m}
+
+function check(){const c=CH[ci],m=match(cur,c.tgt);
+ if(!m){if(steps.length)setMsg('',`Not there yet. ${hit(cur,c.tgt)} of ${c.tgt.length} vertices match the target.`);return}
+ state='won';done.add(ci);save();tabs();
+ const k=steps.reduce((s,t)=>s*(t.k||1),1),n=c.pre.length,pn=N.slice(0,n).join(''),tn=m.map(j=>M[j]).join('');
+ const seq=steps.map(t=>t.name.charAt(0).toLowerCase()+t.name.slice(1)).join(', then ');
+ const dil=steps.some(t=>t.k);
+ setMsg('ok',`<h3>Mapped! ${pn} ~ ${tn}</h3><p><b>Your proof:</b> The sequence ${seq} maps ${poly(c)} ${pn} onto ${poly(c)} ${tn}. Rigid motions preserve side lengths and angle measures${dil?', and a dilation preserves angle measures while multiplying every length by its scale factor':''}. So the composition is a similarity transformation, and ${pn} ~ ${tn} with scale factor ${f(k)}.</p><p>Corresponding vertices: ${N.slice(0,n).map((v,i)=>v+' → '+M[m[i]]).join(', ')}.</p>`)}
+function hit(a,b){return b.filter(q=>a.some(p=>Math.abs(p[0]-q[0])<1e-6&&Math.abs(p[1]-q[1])<1e-6)).length}
+function save(){try{localStorage.setItem('simlab',JSON.stringify([...done]))}catch(e){}}
+
+function list(){$('steps').innerHTML=steps.length?`<ol class="steps">${steps.map(t=>`<li>${t.name}<code>${t.rule}</code></li>`).join('')}</ol>`:'<p class="empty">No transformations yet.</p>'}
+
+function len(p,q){return Math.hypot(p[0]-q[0],p[1]-q[1])}
+function sides(){const c=CH[ci],n=c.pre.length,ln=a=>a.map((p,i)=>len(p,a[(i+1)%n])),srt=a=>ln(a).sort((x,y)=>x-y);
+ const a=srt(c.pre),b=srt(c.tgt),r=v=>{const s=Math.round(v*100)/100;return Number.isInteger(v)?v:'≈ '+s};
+ $('sides').innerHTML=`<tr><th>Shortest to longest</th>${a.map((_,i)=>`<th>Side ${i+1}</th>`).join('')}</tr><tr><td>Pre-image</td>${a.map(v=>`<td>${r(v)}</td>`).join('')}</tr><tr><td>Target</td>${b.map(v=>`<td>${r(v)}</td>`).join('')}</tr><tr><td>Target ÷ pre-image</td>${a.map((v,i)=>`<td>${r(Math.round(b[i]/v*1000)/1000)}</td>`).join('')}</tr>`}
+
+function pts(a){return a.map(p=>`${p[0]},${-p[1]}`).join(' ')}
+function labels(a,names,col,o=.55){const cx=a.reduce((s,p)=>s+p[0],0)/a.length,cy=a.reduce((s,p)=>s+p[1],0)/a.length;
+ return a.map((p,i)=>{let dx=p[0]-cx,dy=p[1]-cy,d=Math.hypot(dx,dy)||1;const x=p[0]+dx/d*o,y=p[1]+dy/d*o;
+  if(Math.abs(x)>10.6||Math.abs(y)>10.6)return'';
+  return`<circle cx="${p[0]}" cy="${-p[1]}" r=".16" fill="${col}"/><text x="${x}" y="${-y}" fill="${col}" font-size=".62" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Lexend,sans-serif">${names[i]}</text>`}).join('')}
+function draw(live){const c=CH[ci],a=live||cur,n=c.pre.length;let g='';
+ for(let i=-10;i<=10;i++){if(i)g+=`<line x1="${i}" y1="-10.5" x2="${i}" y2="10.5" stroke="var(--grid)" stroke-width=".05"/><line x1="-10.5" y1="${i}" x2="10.5" y2="${i}" stroke="var(--grid)" stroke-width=".05"/>`}
+ g+=`<line x1="-10.6" y1="0" x2="10.6" y2="0" stroke="var(--axis)" stroke-width=".07"/><line x1="0" y1="-10.6" x2="0" y2="10.6" stroke="var(--axis)" stroke-width=".07"/>`;
+ for(let i=-10;i<=10;i+=2)if(i)g+=`<text x="${i}" y=".55" font-size=".42" fill="var(--mute)" text-anchor="middle" font-family="Lexend,sans-serif">${i}</text><text x="-.25" y="${-i}" font-size=".42" fill="var(--mute)" text-anchor="end" dominant-baseline="central" font-family="Lexend,sans-serif">${i}</text>`;
+ g+=`<polygon points="${pts(c.tgt)}" fill="none" stroke="var(--orange)" stroke-width=".12" stroke-dasharray=".35 .22" stroke-linejoin="round"/>`;
+ if(steps.length)g+=`<polygon points="${pts(c.pre)}" fill="none" stroke="var(--pre)" stroke-width=".08" stroke-linejoin="round"/>`+labels(c.pre,N,'var(--pre)');
+ g+=`<polygon points="${pts(a)}" fill="var(--blueSoft)" stroke="var(--blue)" stroke-width=".12" stroke-linejoin="round"/>`;
+ g+=labels(c.tgt,M,'var(--orange)',1.15);
+ const pr=steps.length?"'":'';g+=labels(a,N.slice(0,n).map(v=>v+(steps.length?(steps.length>3?`<tspan font-size=".42" dy="-.25">(${steps.length})</tspan>`:pr.repeat(steps.length)):'')),'var(--blue)');
+ sv.innerHTML=g}
+
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)});
+document.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>apply(T[b.dataset.x]())));
+$('bT').addEventListener('click',()=>{const a=num($('ta').value),b=num($('tb').value);if(isNaN(a)||isNaN(b)){setMsg('bad','Enter numbers for a and b, like 3 and −2.');return}if(!a&&!b){setMsg('','⟨0, 0⟩ leaves the figure where it is. Try another vector.');return}apply(T.Tr(a,b))});
+$('bD').addEventListener('click',()=>{const k=num($('dk').value);if(isNaN(k)||k<=0){setMsg('bad','A scale factor must be a positive number, like 3, 0.5 or 2/3.');return}if(k===1){setMsg('','k = 1 leaves the figure the same size. Try another value.');return}apply(T.D(k))});
+$('bU').addEventListener('click',()=>{if(!steps.length)return;cancelAnimationFrame(anim);steps.pop();cur=steps.reduce((a,t)=>a.map(t.f),CH[ci].pre.map(p=>p.slice()));state='play';draw();list();setMsg('',steps.length?'Undid the last step.':'Back to the start.')});
+$('bR').addEventListener('click',()=>load(ci));
+$('bN').addEventListener('click',()=>{const c=CH[ci];
+ if(c.similar===false){state='won';done.add(ci);save();tabs();setMsg('ok',`<h3>Right: not similar.</h3><p><b>Your reasoning:</b> Similarity transformations multiply every length by the same scale factor k. Here the width grows from 2 to 4 (ratio 2) but the height grows from 1 to 3 (ratio 3). No single k works, so no sequence of rigid motions and dilations maps ABCD onto PQRS, and the figures are not similar.</p>`)}
+ else setMsg('bad','<b>Look again.</b> Check the side ratios below: every target side is the same multiple of the matching pre-image side, so a similarity transformation does exist. Keep building.')});
+load(0);
+}
+</script>
+
+</body></html>
